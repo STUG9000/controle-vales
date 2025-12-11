@@ -1,0 +1,6 @@
+com\example\valeclientes\controller\ClientController.class
+servlets\LoginServlet.class
+com\example\valeclientes\controller\LoginController.class
+com\example\valeclientes\model\Client.class
+com\example\valeclientes\ValeClientesApplication.class
+connection\DBConnection.class

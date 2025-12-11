@@ -1,0 +1,9 @@
+CREATE DATABASE valeclientes;
+
+USE valeclientes;
+
+CREATE TABLE clients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150),
+    last_vale_month INT DEFAULT -1
+);

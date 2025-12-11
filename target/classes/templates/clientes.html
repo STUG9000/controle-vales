@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>Lista de Clientes</h1>
+
+    <form action="/clientes/adicionar" method="post" style="display:inline;">
+        <input type="text" name="nome" placeholder="Nome do cliente" required>
+        <button type="submit">Adicionar Cliente</button>
+    </form>
+
+    <form action="/clientes/buscar" method="get" style="display:inline; margin-left:10px;">
+        <input type="text" name="query" placeholder="Buscar cliente" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Vale usado este mês?</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${clientes}">
+                <td th:text="${c.nome}"></td>
+                <td th:text="${c.usouValeEsteMes()} ? 'Sim' : 'Não'"></td>
+                <td>
+                    <form th:action="@{/clientes/excluir}" method="post" style="display:inline;">
+                        <input type="hidden" name="nome" th:value="${c.nome}">
+                        <button type="submit">Excluir</button>
+                    </form>
+                    <form th:action="@{/clientes/usouVale}" method="post" style="display:inline;">
+                        <input type="hidden" name="nome" th:value="${c.nome}">
+                        <button type="submit">Marcar Vale</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

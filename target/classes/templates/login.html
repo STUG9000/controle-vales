@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Vale Clientes</title>
+    <!-- Link para CSS externo -->
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Opcional: CSS interno para ajustes rápidos -->
+    <style>
+        /* Apenas ajustes extras, se necessário */
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>Login</h1>
+        <form action="/login" method="post">
+            <input type="text" name="usuario" placeholder="Usuário" required>
+            <input type="password" name="senha" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <p class="error" th:text="${erro}"></p>
+    </div>
+</body>
+</html>
